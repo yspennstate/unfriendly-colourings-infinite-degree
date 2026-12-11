@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb{N}}
+
+\title{Finite average degree is necessary for measurable unfriendly colourings}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conley and Tamuz proved that a locally finite Borel graph carrying an invariant probability
+measure with finite average degree has a Borel colouring with two colours that is unfriendly
+almost everywhere: almost every vertex has at least half of its neighbours in the other colour.
+We show that the assumption of finite average degree cannot be removed. We construct a locally
+finite Borel graph with an invariant probability measure, of infinite average degree and with
+hyperfinite connectedness relation, that has no measurable colouring which is unfriendly almost
+everywhere, even for the completed measure. This answers a question of Pelayo-G\'omez.
+\end{abstract}
+
+\section{Introduction}
+
+A colouring $c\colon V\to\{0,1\}$ of a graph is \emph{unfriendly at a vertex} $v$ if at least
+half of the neighbours of $v$ receive the colour other than $c(v)$, and \emph{unfriendly} if it
+is unfriendly at every vertex. Every finite graph has an unfriendly colouring: a colouring that
+maximises the number of edges between the two colours is one. For infinite graphs the question
+is subtle, and for Borel graphs one asks for colourings that are Borel, Baire measurable or
+measurable.
+
+Let $G$ be a locally finite Borel graph on a standard Borel space $Y$ and let $\mu$ be a Borel
+probability measure on $Y$. The measure is \emph{invariant} for $G$ if every Borel bijection
+between Borel subsets of $Y$ that maps each point into its own connected component preserves
+$\mu$. Conley and Tamuz \cite[Theorem~1]{CT} proved that if $\mu$ is invariant and the average
+degree $\int_Y\deg_G\,d\mu$ is finite, then $G$ has a Borel colouring that is unfriendly
+$\mu$-almost everywhere.
+
+Pelayo-G\'omez \cite{PG} answered in the negative the question of Thomas whether every locally
+finite Borel graph has a Borel unfriendly colouring. His examples force every unfriendly
+colouring to be proper by replacing vertices with finite independent sets of suitable sizes
+\cite[Proposition~3.1]{PG}, and he showed that they have no measurable colouring that is
+unfriendly almost everywhere for a quasi-invariant probability measure of finite average
+degree. He asked \cite[Section~6.1]{PG} whether finite average degree is necessary in the
+theorem of Conley and Tamuz. We show that it is.
+
+\begin{theorem}\label{thm:main}
+There are a locally finite Borel graph $G$ on a standard Borel space $Y$ and a $G$-invariant
+Borel probability measure $\mu$ on $Y$ such that $\int_Y\deg_G\,d\mu=\infty$ and no
+$\mu$-measurable colouring $c\colon Y\to\{0,1\}$ is unfriendly at $\mu$-almost every vertex.
+Moreover, the connected components of $G$ are the classes of an increasing union of finite
+Borel equivalence relations.
+\end{theorem}
+
+The construction follows the method of \cite{PG}. We start from a graph $H$ built over the
+binary odometer, in which a proper colouring of $H$ would give a measurable set that each
+single-coordinate flip carries to its complement, which is impossible. We then replace each
+vertex of $H$ by an independent set of odd size, chosen so that the fibre of each vertex is
+outweighed by the fibre of one designated neighbour. This forces every unfriendly colouring of
+the new graph to be constant on fibres and proper on $H$. The sizes of the fibres must grow
+exponentially along the levels of $H$, and this is what makes the average degree infinite.
+
+\section{The construction}
+
+Let $\N=\{0,1,2,\dots\}$ and let $X\subseteq\{0,1\}^{\N}$ be the set of sequences with
+infinitely many $1$s. This is a Borel set of full measure for the fair product measure on
+$\{0,1\}^{\N}$, and we write $\lambda$ for the restriction of that measure to $X$. For
+$n\in\N$ let $\sigma_n\colon X\to X$ flip the $n$th coordinate; more generally, for a finite
+set $A\subseteq\N$ let $\sigma_A$ flip the coordinates in $A$. These maps are Borel involutions
+of $X$ that preserve $\lambda$. Let $E_0$ be the relation of eventual equality on $X$. Put
+\[
+  B_n=\{x\in X: x(j)=0\text{ for all } j<n\},\qquad D_n=B_n\setminus B_{n+1},
+\]
+so that $\lambda(B_n)=2^{-n}$, $\lambda(D_n)=2^{-n-1}$, and $B_n$ is the disjoint union of
+$B_{n+1}$ and $D_n$. Note that $\sigma_n$ maps $D_n$ onto $B_{n+1}$.
+
+\subsection*{The graph $H$}
+The vertices of $H$ are the formal symbols $v_n(x)$ for $n\in\N$ and $x\in B_n$, and $s_n(x)$
+and $\ell_n(x)$ for $n\in\N$ and $x\in D_n$. The edges are
+\begin{itemize}
+\item $v_n(x)\,v_{n+1}(x)$ for $x\in B_{n+1}$;
+\item $v_n(x)\,s_n(x)$, $s_n(x)\,v_{n+1}(\sigma_n x)$ and $s_n(x)\,\ell_n(x)$ for $x\in D_n$.
+\end{itemize}
+Thus a vertex $v_n(x)$ is joined to level $n+1$ by an edge if $x(n)=0$ and by a path of length
+two through $s_n(x)$ if $x(n)=1$, and in the second case the coordinate $n$ is cleared. Each
+vertex $u$ of $H$ has a distinguished neighbour, its \emph{parent} $p(u)$: the parent of
+$v_n(x)$ is $v_{n+1}(x)$ if $x\in B_{n+1}$ and $s_n(x)$ if $x\in D_n$, the parent of $s_n(x)$
+is $v_{n+1}(\sigma_n x)$, and the parent of $\ell_n(x)$ is $s_n(x)$. Every edge of $H$ joins a
+vertex to its parent, and we call the other neighbours of a vertex its \emph{children}. The
+children of $v_0(x)$ and of $\ell_n(x)$ are none; for $n\ge1$ the children of $v_n(x)$ are
+$v_{n-1}(x)$ and $s_{n-1}(\sigma_{n-1}x)$; the children of $s_n(x)$ are $v_n(x)$ and
+$\ell_n(x)$.
+
+\subsection*{The graph $G$}
+Let $a_0=1$, $a_1=3$ and $a_{n+1}=a_n+a_{n-1}+1$ for $n\ge1$. Every $a_n$ is odd, the sequence
+is increasing, and $a_{n+2}\ge 2a_n$. Give each vertex of $H$ a multiplicity:
+\[
+  m(v_n(x))=a_n,\qquad m(s_n(x))=a_{n+1},\qquad m(\ell_n(x))=1.
+\]
+The vertex set $Y$ of $G$ consists of the pairs $(u,i)$ with $u$ a vertex of $H$ and
+$0\le i<m(u)$, and $(u,i)$ is adjacent to $(u',i')$ exactly when $u$ is adjacent to $u'$ in
+$H$. The \emph{fibre} of $u$ is $\{(u,i):0\le i<m(u)\}$; it is an independent set, and the
+fibres of two adjacent vertices of $H$ span a complete bipartite graph.
+
+The set $Y$ is a countable disjoint union of copies of the sets $B_n$ and $D_n$, one for each
+\emph{tag}: a type ($v$, $s$ or $\ell$), a level $n$ and an index $i$. We give $Y$ the
+corresponding standard Borel structure. Between two tags the adjacency relation of $G$ is
+either empty, or the identity, or a single flip $\sigma_n$, restricted to the domains. Hence
+$G$ is a Borel graph, and it is locally finite.
+
+The following table lists, for each vertex $u$ of $H$, the multiplicity of its parent and the
+sum of the multiplicities of its children. The degree in $G$ of every element of the fibre of
+$u$ is the sum of the two entries.
+\[
+\begin{array}{l|cc}
+u & m(p(u)) & \text{sum over children}\\\hline
+v_0(x) & a_1 & 0\\
+v_n(x),\ n\ge1 & a_{n+1} & a_{n-1}+a_n\\
+s_0(x) & a_1 & a_0+1\\
+s_n(x),\ n\ge1 & a_{n+1} & a_n+1\\
+\ell_n(x) & a_{n+1} & 0
+\end{array}
+\]
+In every row the parent's multiplicity is larger than the sum over the children: for $v_n$
+with $n\ge1$ because $a_{n+1}=a_{n-1}+a_n+1$, for $s_0$ because $3>2$, and for $s_n$ with
+$n\ge1$ because $a_{n+1}-a_n-1=a_{n-1}\ge1$. Every degree is odd: the entries are $3$;
+$2a_{n+1}-1$; $5$; $2a_{n+1}-a_{n-1}$; and $a_{n+1}$.
+
+\section{Unfriendly colourings are proper on $H$}
+
+\begin{lemma}\label{lem:forcing}
+Let $W\subseteq Y$ be a union of connected components of $G$ and let $c\colon W\to\{0,1\}$ be
+unfriendly at every vertex of $W$. Then $c$ is constant on every fibre in $W$, and the colouring
+it induces on the corresponding vertices of $H$ is proper.
+\end{lemma}
+
+\begin{proof}
+We follow the forcing argument of \cite[Proposition~3.1]{PG}. Let $u$ be a vertex of $H$ whose
+fibre lies in $W$. All elements of the fibre of $u$ have the same neighbourhood $N$ in $G$,
+the union of the fibres of the neighbours of $u$, and $|N|$ is odd. So one colour, say $\kappa$,
+is used on more than half of $N$. An element of the fibre coloured $\kappa$ would have fewer
+than half of its neighbours in the other colour, so every element of the fibre is coloured
+$1-\kappa$. Hence every fibre is monochromatic. Since the fibre of the parent $p(u)$ is
+monochromatic and larger than the union of the fibres of the children of $u$, it carries more
+than half of $N$, so its colour is $\kappa$. Thus $u$ and $p(u)$ receive different colours.
+Every edge of $H$ joins a vertex to its parent, so the induced colouring is proper.
+\end{proof}
+
+\section{The measure}
+
+Let $\pi\colon Y\to X$ send $(u,i)$ to the sequence $x$ of its tag, so that $\pi(v_n(x),i)=x$
+and so on, and let $E_G$ be the connectedness relation of $G$.
+
+\begin{lemma}\label{lem:components}
+For $y,y'\in Y$ we have $y\mathrel{E_G}y'$ if and only if $\pi(y)\mathrel{E_0}\pi(y')$.
+Moreover, $E_G$ is the increasing union of the finite Borel equivalence relations $F_n$,
+where $y\mathrel{F_n}y'$ means that $\pi(y)$ and $\pi(y')$ agree from coordinate $n$ onwards.
+\end{lemma}
+
+\begin{proof}
+Every edge of $G$ joins elements whose sequences differ in at most one coordinate, so
+$E_G\subseteq\pi^{-1}(E_0)$. For the converse, every element over $x$ is connected to
+$(v_0(x),0)$: the fibre of $u$ is joined to the fibre of $p(u)$ and so its elements are
+connected to each other, $s_n(x)$ and $\ell_n(x)$ are connected to $v_n(x)$, and $v_n(x)$ to
+$v_0(x)$ by going down the levels. Starting from $v_0(x)$ and moving to parents, one passes
+through $v_n(x^{(n)})$, where $x^{(n)}$ is $x$ with its first $n$ coordinates set to $0$. If
+$x\mathrel{E_0}x'$, then $x^{(n)}=x'^{(n)}$ for large $n$, so $v_0(x)$ and $v_0(x')$ are
+connected. For the second statement, an $F_n$-class consists of elements over at most $2^n$
+sequences, and each sequence of $X$ lies in the domains of only finitely many tags, since it
+has a first coordinate equal to $1$; hence the classes are finite. The relations $F_n$ are
+Borel, increase with $n$, and their union is $\pi^{-1}(E_0)=E_G$.
+\end{proof}
+
+Let $\eta$ be the measure on $Y$ that gives each tag the measure $\lambda$ restricted to its
+domain. Put $t_n=a_n+1$, so that $t_0=2$, $t_1=4$ and $t_{n+1}=t_n+t_{n-1}$ for $n\ge 1$. Then
+$t_n$ grows like $\varphi^n$ with $\varphi=(1+\sqrt5)/2<2$, so $T=\sum_{n\ge0}2^{-n}t_n$ is
+finite, and the recurrence gives $T=t_0+\tfrac12t_1+\tfrac12(T-t_0)+\tfrac14T$, that is,
+$T=12$. Hence $\sum_{n\ge0}2^{-n}a_n=T-2=10$ and
+\[
+  \eta(Y)=\sum_{n\ge0}a_n2^{-n}+\sum_{n\ge0}a_{n+1}2^{-n-1}+\sum_{n\ge0}2^{-n-1}
+  =10+9+1=20 .
+\]
+Let $\mu=\eta/20$.
+
+\begin{lemma}\label{lem:measure}
+The measure $\mu$ is $G$-invariant, $\int_Y\deg_G\,d\mu=\infty$, and the $E_G$-saturation of a
+$\mu$-null Borel set is a $\mu$-null Borel set.
+\end{lemma}
+
+\begin{proof}
+Let $\phi$ be a Borel bijection between Borel subsets of $Y$ with $\phi(y)\mathrel{E_G}y$ for
+all $y$. By Lemma~\ref{lem:components}, $\pi(\phi(y))=\sigma_A\pi(y)$ for a unique finite set
+$A$, so the domain of $\phi$ splits into countably many Borel pieces according to the tag of
+$y$, the tag of $\phi(y)$ and the set $A$. On each piece $\phi$ acts, in the coordinates of the
+tags, as $\sigma_A$, which preserves $\lambda$. So $\phi$ preserves $\eta$ and $\mu$. The same
+countable family of partial maps covers $E_G$, so the saturation of a null Borel set is a
+countable union of images of null sets, hence Borel and null. Finally, each element of a
+$v_n$ fibre has at least $a_{n+1}$ neighbours, namely those in its parent's fibre, so
+\[
+  \int_Y\deg_G\,d\mu\ \ge\ \frac1{20}\sum_{n\ge0}2^{-n}a_na_{n+1},
+\]
+and since $a_{2k}\ge 2^k$ and $a_{2k+1}\ge a_{2k}$, the term with $n=2k$ is at least $1$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+The graph $G$ and the measure $\mu$ have the stated properties by Lemmas~\ref{lem:components}
+and~\ref{lem:measure}. Suppose that $c$ is a $\mu$-measurable colouring that is unfriendly at
+$\mu$-almost every vertex. Replace $c$ by a Borel colouring that agrees with it off a null Borel
+set, and let $Z$ be a null Borel set containing that set and the vertices at which $c$ fails to
+be unfriendly. By Lemma~\ref{lem:measure} the saturation $[Z]$ is null, and $W=Y\setminus[Z]$
+is a conull union of components on which the Borel colouring is unfriendly at every vertex.
+By Lemma~\ref{lem:forcing} it induces a proper colouring of the vertices of $H$ whose fibres lie
+in $W$.
+
+The tag of $(v_0(x),0)$ has measure $\lambda/20$, so the set $X_0$ of sequences $x$ with
+$(v_0(x),0)\in W$ is a Borel set with $\lambda(X_0)=1$, and it is invariant under every
+$\sigma_n$. Let $b(x)$ be the colour of $(v_0(x),0)$ for $x\in X_0$. Fix $n$ and $x\in X_0$,
+and follow parents from $v_0(x)$ and from $v_0(\sigma_nx)$. The two walks use the same number
+of edges up to level $n$, since $x$ and $\sigma_nx$ agree before coordinate $n$. From level $n$
+to level $n+1$ one of them uses one edge and the other two, and from level $n+1$ on they
+coincide. Both walks stay in $W$, and the colouring is proper along them, so
+\[
+  b(\sigma_nx)=1-b(x)\qquad\text{for all } x\in X_0 \text{ and } n\in\N .
+\]
+Let $U=\{x\in X_0:b(x)=1\}$. Then $\sigma_n^{-1}U=X_0\setminus U$, so
+$\lambda(U\,\triangle\,\sigma_n^{-1}U)=1$ for every $n$. On the other hand, the Borel sets
+depending on finitely many coordinates are dense in the measure algebra of $\lambda$, so there
+is such a set $C$ with $\lambda(U\triangle C)<\tfrac14$. If $n$ is larger than every
+coordinate on which $C$ depends, then $\sigma_n^{-1}C=C$, and since $\sigma_n$ preserves
+$\lambda$,
+\[
+  \lambda(U\,\triangle\,\sigma_n^{-1}U)\le\lambda(U\triangle C)+\lambda(\sigma_n^{-1}C\,\triangle\,\sigma_n^{-1}U)
+  =2\lambda(U\triangle C)<\tfrac12 .
+\]
+This contradiction proves Theorem~\ref{thm:main}. \qed
+
+\begin{remark}
+The same argument applies to any colouring that is unfriendly on a conull set of vertices for
+the completion of $\mu$, since such a colouring agrees with a Borel one off a null set. The
+example also shows that the hypothesis of finite average degree cannot be replaced by the
+assumption that $E_G$ is hyperfinite.
+\end{remark}
+
+\begin{remark}\label{rem:approx}
+The failure happens only in the limit: for every $\varepsilon>0$ the graph $G$ has a Borel
+colouring that is unfriendly outside a set of measure at most $\varepsilon$. Indeed, each class
+of the finite Borel equivalence relation $F_n$ of Lemma~\ref{lem:components} spans a finite
+subgraph of $G$, and choosing in a Borel way a colouring of it that maximises the number of
+edges between the two colours gives a Borel colouring of $Y$ that is unfriendly at every
+vertex whose neighbours all lie in its own $F_n$-class. Since $G$ is locally finite and the
+$F_n$ increase to $E_G$, the measure of the remaining vertices tends to $0$.
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item In the example the level-$n$ fibres have measure of order $(\varphi/2)^n$ and degrees of
+order $\varphi^n$, where $\varphi=(1+\sqrt5)/2$, so $\deg_G$ lies in $L^p(\mu)$ exactly for
+$p<\log 2/\log\varphi-1\approx0.44$. Is there, for every $p<1$, a locally finite Borel graph
+with an invariant probability measure, with $\deg_G\in L^p(\mu)$, and with no measurable
+colouring that is unfriendly almost everywhere? The forcing needs each parent fibre to
+outweigh all children together, which makes the fibres grow at least like a Fibonacci sequence
+along the levels; a sharper example needs a different way of forcing properness.
+\item Is there such an example whose components are trees, or are one-ended? The components
+of $G$ contain complete bipartite graphs between adjacent fibres and therefore many cycles,
+while the examples of Pelayo-G\'omez for quasi-invariant measures have bipartite one-ended
+components.
+\item Remark~\ref{rem:approx} gives colourings unfriendly outside a small set for hyperfinite
+graphs. Does every locally finite Borel graph with an invariant probability measure have, for
+every $\varepsilon>0$, a measurable colouring that is unfriendly outside a set of measure
+$\varepsilon$? For graphs that are not hyperfinite the finite-class argument is not available.
+\end{enumerate}
+
+\section*{Code and data availability}
+The proofs use no computer code. The source files and the compiled paper are at \url{https://github.com/yspennstate/unfriendly-colourings-infinite-degree}. The work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\begin{thebibliography}{9}
+
+\bibitem{CT}
+C.~T.~Conley and O.~Tamuz, Unfriendly colorings of graphs with finite average degree,
+Proc. Lond. Math. Soc. (3) 122 (2021), no.~2, 229--233.
+
+\bibitem{PG}
+J.~de J.~Pelayo-G\'omez, Unfriendly partitions of locally finite Borel graphs,
+arXiv:2609.11919 (2026).
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI systems working on open problems in mathematics; the problem
+was taken from the project's list of open problems. The construction and the proof of Theorem~\ref{thm:main} were
+produced by an OpenAI Codex session (GPT-6.2), which also checked the multiplicity inequalities and the parity of the
+degrees by computer for the first levels. A second Codex session that had not seen the first audited the proof, and
+Claude (Anthropic) sessions refereed it independently; neither audit found an error. Claude Opus 5.5 wrote the present
+text, including the division into lemmas, the remarks and the open problems. No proof assistant was used. The forcing
+method of Lemma~\ref{lem:forcing} follows Pelayo-G\'omez, and the question and the positive theorem it concerns are
+due to Pelayo-G\'omez and to Conley and Tamuz. The human author directed and authorized the final release of this
+paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly
+responsibility.
+
+\end{document}
