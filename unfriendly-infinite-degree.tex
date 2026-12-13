@@ -34,8 +34,12 @@ A colouring $c\colon V\to\{0,1\}$ of a graph is \emph{unfriendly at a vertex} $v
 half of the neighbours of $v$ receive the colour other than $c(v)$, and \emph{unfriendly} if it
 is unfriendly at every vertex. Every finite graph has an unfriendly colouring: a colouring that
 maximises the number of edges between the two colours is one. For infinite graphs the question
-is subtle, and for Borel graphs one asks for colourings that are Borel, Baire measurable or
-measurable.
+is subtle. Aharoni, Milner and Prikry \cite{AMP} proved that every graph with only finitely
+many vertices of infinite degree has an unfriendly colouring, while Shelah and Milner \cite{SM}
+constructed uncountable graphs with none. Unfriendly colourings also exist for rayless graphs
+\cite{BDGS} and for graphs with no subdivision of an infinite clique \cite{Ber}, and whether
+every countable graph has one remains open \cite{AR24}. For Borel graphs one asks for colourings
+that are Borel, Baire measurable or measurable.
 
 Let $G$ be a locally finite Borel graph on a standard Borel space $Y$ and let $\mu$ be a Borel
 probability measure on $Y$. The measure is \emph{invariant} for $G$ if every Borel bijection
@@ -298,6 +302,22 @@ Cloud through its education credits program (credit 530550103).
 
 \begin{thebibliography}{9}
 
+\bibitem{AMP}
+R.~Aharoni, E.~C.~Milner and K.~Prikry, Unfriendly partitions of a graph,
+J. Combin. Theory Ser. B 50 (1990), 1--10.
+
+\bibitem{AR24}
+L.~F.~Aurichi and L.~Real, Remarks on the countable case of the unfriendly partition problem,
+arXiv:2412.14151 (2024).
+
+\bibitem{Ber}
+E.~Berger, Unfriendly partitions for graphs not containing a subdivision of an infinite clique,
+Combinatorica 37 (2017), 157--166.
+
+\bibitem{BDGS}
+H.~Bruhn, R.~Diestel, A.~Georgakopoulos and P.~Spr\"ussel, Every rayless graph has an
+unfriendly partition, Combinatorica 30 (2010), 521--532.
+
 \bibitem{CT}
 C.~T.~Conley and O.~Tamuz, Unfriendly colorings of graphs with finite average degree,
 Proc. Lond. Math. Soc. (3) 122 (2021), no.~2, 229--233.
@@ -305,6 +325,10 @@ Proc. Lond. Math. Soc. (3) 122 (2021), no.~2, 229--233.
 \bibitem{PG}
 J.~de J.~Pelayo-G\'omez, Unfriendly partitions of locally finite Borel graphs,
 arXiv:2609.11919 (2026).
+
+\bibitem{SM}
+S.~Shelah and E.~C.~Milner, Graphs with no unfriendly partitions, in \emph{A Tribute to
+Paul Erd\H{o}s}, Cambridge Univ. Press, Cambridge, 1990, 373--384.
 
 \bibitem{MathBrainRepo}
 Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
@@ -325,15 +349,19 @@ The author holds equity in Heights Labs and in Convex Nexus Capital and has a ma
 These entities are included in the funding declaration above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a broader research project on AI systems working on open problems in mathematics; the problem
-was taken from the project's list of open problems. The construction and the proof of Theorem~\ref{thm:main} were
-produced by an OpenAI Codex session (GPT-6.2), which also checked the multiplicity inequalities and the parity of the
-degrees by computer for the first levels. A second Codex session that had not seen the first audited the proof, and
-Claude (Anthropic) sessions refereed it independently; neither audit found an error. Claude Opus 5.5 wrote the present
-text, including the division into lemmas, the remarks and the open problems. No proof assistant was used. The forcing
-method of Lemma~\ref{lem:forcing} follows Pelayo-G\'omez, and the question and the positive theorem it concerns are
-due to Pelayo-G\'omez and to Conley and Tamuz. The human author directed and authorized the final release of this
-paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly
-responsibility.
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, and directed the work of the agents. The question and the positive theorem
+it concerns are due to Pelayo-G\'omez~\cite{PG} and to Conley and Tamuz~\cite{CT}, and the forcing method of
+Lemma~\ref{lem:forcing} follows Pelayo-G\'omez~\cite{PG}. Results known before this work are those cited;
+Theorem~\ref{thm:main} and its construction are new.
+
+More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. An OpenAI Codex
+agent produced the construction and the proof of Theorem~\ref{thm:main} and checked the multiplicity inequalities and
+the parity of the degrees by computer for the first levels. A second Codex agent that had not seen the first audited
+the proof, and Claude agents refereed it independently. A Claude Opus 5.5 agent wrote the present text, including the
+division into lemmas, the remarks and the open problems. No proof assistant was used. The author directed and
+authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and
+assumes full scholarly responsibility.
 
 \end{document}
