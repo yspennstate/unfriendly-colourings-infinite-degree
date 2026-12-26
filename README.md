@@ -6,7 +6,7 @@ Conley and Tamuz proved that a locally finite Borel graph carrying an invariant 
 
 ## Files
 
-- unfriendly-infinite-degree.pdf: the paper
+- [unfriendly-infinite-degree.pdf](unfriendly-infinite-degree.pdf): the paper
 - unfriendly-infinite-degree.tex: its source
 
 Author: Yitzchak Shmalo, The Hebrew University of Jerusalem.
